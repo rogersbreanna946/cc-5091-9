@@ -23,3 +23,7 @@ __pycache__/
 *.log
 .env
 .env.*
+
+# 交付证据与三次终端采样日志需要随仓库交付
+!samples/*.log
+!evidence/*.log

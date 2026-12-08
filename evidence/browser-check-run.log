@@ -1,0 +1,28 @@
+  PASS  T0a 锁键状态灯存在且初始为解除  —— {"lampState":"released","lampText":"灯灭 · 解除","contractRows":3,"hasApi":true}
+  PASS  T0b 三态契约表渲染 3 行  —— rows=3
+  PASS  T0c window.Arena 复验 API 暴露
+  PASS  T0d 页面打开即运行 21 项检查且全过  —— 21/21 项检查通过 · 独立复验全绿
+  PASS  T1a 真实 Shift 按下后三态=锁定且灯 DOM 同步  —— {"state":"locked","lampDom":"locked","badge":"锁定"}
+  PASS  T1b 锁定下真实 J 交付组合重击  —— {"action":"heavy","combo":true,"label":"组合重击（Shift+J）","hud":"组合重击（Shift+J）"}
+  PASS  T1c 再次真实 Shift 回到解除  —— released
+  PASS  T2a 锁定下按住 W 角色发生位移  —— dist=215
+  PASS  T2b 聊天框聚焦 -> 临时挂起、灯琥珀、输入框持焦  —— {"state":"suspended","lamp":"suspended","snap":{"x":480,"y":72,"vx":0,"vy":0,"dirs":[],"stopped":true,"moveDistance":231,"lastAction":{"seq":7,"ts":887.80000007
+  PASS  T2c 挂起瞬间角色速度归零且停止  —— {"x":480,"y":72,"vx":0,"vy":0,"dirs":[],"stopped":true,"moveDistance":231,"lastAction":{"seq":7,"ts":887.8000000715256,"command":"action","action":"heavy","key"
+  PASS  T2d 聊天期间角色位置冻结  —— before={"x":480,"y":72,"d":231} after={"x":480,"y":72,"d":231}
+  PASS  T2e 聊天文本真实进入输入框且角色仍不动  —— value="hello sticky keys" dist=231
+  PASS  T2f 离开聊天框恢复挂起前的锁定  —— locked
+  PASS  T3a 窗口失焦 -> 临时挂起、W 组合冲刺在链、残留键被对账回收  —— {"state":"suspended","down":[],"wCombo":true,"recovered":["KeyW"]}
+  PASS  T3b 回场 -> 解除且灯灭（DOM 态 / 灯投影模式 / 文案三者一致）  —— {"state":"released","lampDom":"released","lampMode":"off","lampText":"灯灭 · 解除"}
+  PASS  T3c 回场后真实 J 为普攻且回场后零组合  —— {"last":{"action":"attack","combo":false},"after":0}
+  PASS  T4a 场景A按钮播放后共享复验全绿  —— {"allPass":true,"summary":"21/21 项检查通过 · 独立复验全绿"}
+  PASS  T4b 场景B按钮播放后 B1–B7 与旧逻辑对照全过  —— {"allPass":true,"bAll":true,"legacy":true}
+  PASS  T5 采样按钮产出恰好 79 个交件时刻并渲染到终端  —— {"moments":79,"terminalHandovers":79,"momentIds":["M001","M002","M003","…"]}
+  PASS  T6a 页内压测 7000 键 / 200 切窗  —— {"presses":7000,"switches":200}
+  PASS  T6b 页内状态反馈 P95 < 36ms  —— P95=0 P50=0 max=1.3
+  PASS  T6c 已确认未交付=0 且无来源组合=0 且丢键全回收  —— {"undelivered":0,"sourceless":0,"recovered":200}
+  PASS  T7a 时间轴 Canvas 已绘制（宽幅 / 非空）  —— cssW=29106px dataUrl=1194738
+  PASS  T7b 对齐状态显示来源链完整  —— 对齐校验：账本 26372 条 · 交件 7000 · 来源链 7000/7000 ✓ 逐事件对齐
+  PASS  T8 旧逻辑对照复现灯灭+幽灵组合并展示结论  —— 旧逻辑对照结果失焦回场后灯投影：灭；引擎内部粘滞：仍锁定回场后普通 KeyJ 被交付为：组合动作（幽灵组合）失同步成立：是 —— 题目所述缺陷被成功复现本场交付的三态机在场景 B 中通过失焦对账保证：灯态 === 引擎态，换场后无无按键来源的组合动作。
+  PASS  T9 浏览器控制台 / 页面无未捕获错误  —— {"consoleErrors":[],"pageErrors":[]}
+
+浏览器复验: 26/26 通过 -> evidence/browser-check-report.json

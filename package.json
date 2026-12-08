@@ -1,0 +1,19 @@
+{
+  "name": "sticky-keys-arena",
+  "version": "1.0.0",
+  "private": true,
+  "description": "按键粘滞操控试验场：锁键状态灯、锁定/临时挂起/解除三态机、独立输入器、逐事件对齐时间轴与独立复验",
+  "scripts": {
+    "start": "node tools/serve.cjs",
+    "serve": "node tools/serve.cjs",
+    "test": "node tools/verify.cjs",
+    "verify": "node tools/verify.cjs",
+    "reverify": "node tools/verify.cjs",
+    "samples": "node tools/verify.cjs --samples",
+    "browser-check": "node tools/browser-check.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,309 @@
+==============================================================================
+按键粘滞操控试验场 · 终端采样 #3 / 3
+采样序号: 3      确定性种子: 20264235      生成时间(UTC): 2026-12-08T12:54:33.425Z
+采集方式: node tools/verify.cjs -> StickyArenaCore.runSample（独立输入器只在真正按下沿发指令）
+计数约定: 每份采样恰有 79 条带 M 编号的 HANDOVER 事件行（M001..M079）
+==============================================================================
+#00001     0.008ms 注记 试验场核心已装载：独立输入器 → 三态粘滞机 → 交件总线 → 角色/状态灯
+#00002     0.029ms 输入 按下 KeyA [script-sample]
+#00003     0.031ms 交件 交件时刻 M001 -> 步行·左（来源键: KeyA，状态=解除）
+#00004     0.032ms 输入 抬起 KeyA [script-sample]
+#00005     0.033ms 停动 左移动停止
+#00006     0.034ms 输入 按下 KeyJ [script-sample]
+#00007     0.035ms 交件 交件时刻 M002 -> 普攻（来源键: KeyJ，状态=解除）
+#00008     0.037ms 输入 抬起 KeyJ [script-sample]
+#00009     0.038ms 输入 按下 KeyJ [script-sample]
+#00010     0.039ms 交件 交件时刻 M003 -> 普攻（来源键: KeyJ，状态=解除）
+#00011     0.040ms 输入 抬起 KeyJ [script-sample]
+#00012     0.041ms 输入 按下 KeyA [script-sample]
+#00013     0.042ms 交件 交件时刻 M004 -> 步行·左（来源键: KeyA，状态=解除）
+#00014     0.042ms 输入 抬起 KeyA [script-sample]
+#00015     0.043ms 停动 左移动停止
+#00016     0.044ms 输入 按下 KeyJ [script-sample]
+#00017     0.045ms 交件 交件时刻 M005 -> 普攻（来源键: KeyJ，状态=解除）
+#00018     0.046ms 输入 抬起 KeyJ [script-sample]
+#00019     0.047ms 输入 按下 ShiftLeft [script-sample]
+#00020     0.048ms 状态 状态 解除 -> 锁定（aux-lock-press）
+#00021     0.049ms 交件 交件时刻 M006 -> 辅助键锁定：此后普通按键均为组合（来源键: Shift，状态=锁定）
+#00022     0.050ms 输入 抬起 ShiftLeft [script-sample]
+#00023     0.050ms 输入 按下 KeyA [script-sample]
+#00024     0.051ms 交件 交件时刻 M007 -> 组合冲刺（Shift+移动）·左 【组合】（来源键: Shift+KeyA，状态=锁定）
+#00025     0.052ms 输入 抬起 KeyA [script-sample]
+#00026     0.053ms 停动 左移动停止
+#00027     0.054ms 输入 按下 KeyW [script-sample]
+#00028     0.055ms 交件 交件时刻 M008 -> 组合冲刺（Shift+移动）·上 【组合】（来源键: Shift+KeyW，状态=锁定）
+#00029     0.055ms 输入 抬起 KeyW [script-sample]
+#00030     0.056ms 停动 上移动停止
+#00031     0.057ms 输入 按下 KeyD [script-sample]
+#00032     0.058ms 交件 交件时刻 M009 -> 组合冲刺（Shift+移动）·右 【组合】（来源键: Shift+KeyD，状态=锁定）
+#00033     0.059ms 输入 抬起 KeyD [script-sample]
+#00034     0.059ms 停动 右移动停止
+#00035     0.060ms 输入 按下 KeyW [script-sample]
+#00036     0.061ms 交件 交件时刻 M010 -> 组合冲刺（Shift+移动）·上 【组合】（来源键: Shift+KeyW，状态=锁定）
+#00037     0.062ms 输入 抬起 KeyW [script-sample]
+#00038     0.063ms 停动 上移动停止
+#00039     0.063ms 输入 按下 KeyK [script-sample]
+#00040     0.064ms 交件 交件时刻 M011 -> 组合技能（Shift+K） 【组合】（来源键: Shift+KeyK，状态=锁定）
+#00041     0.066ms 输入 抬起 KeyK [script-sample]
+#00042     0.066ms 输入 按下 ShiftLeft [script-sample]
+#00043     0.067ms 状态 状态 锁定 -> 解除（aux-unlock-press）
+#00044     0.068ms 交件 交件时刻 M012 -> 辅助键解除：恢复普通按键（来源键: Shift，状态=解除）
+#00045     0.069ms 输入 抬起 ShiftLeft [script-sample]
+#00046     0.069ms 输入 按下 KeyA [script-sample]
+#00047     0.070ms 交件 交件时刻 M013 -> 步行·左（来源键: KeyA，状态=解除）
+#00048     0.071ms 输入 抬起 KeyA [script-sample]
+#00049     0.072ms 停动 左移动停止
+#00050     0.072ms 输入 按下 KeyD [script-sample]
+#00051     0.073ms 交件 交件时刻 M014 -> 步行·右（来源键: KeyD，状态=解除）
+#00052     0.074ms 输入 抬起 KeyD [script-sample]
+#00053     0.075ms 停动 右移动停止
+#00054     0.076ms 输入 按下 KeyA [script-sample]
+#00055     0.076ms 交件 交件时刻 M015 -> 步行·左（来源键: KeyA，状态=解除）
+#00056     0.077ms 输入 抬起 KeyA [script-sample]
+#00057     0.078ms 停动 左移动停止
+#00058     0.079ms 输入 按下 KeyJ [script-sample]
+#00059     0.080ms 交件 交件时刻 M016 -> 普攻（来源键: KeyJ，状态=解除）
+#00060     0.081ms 输入 抬起 KeyJ [script-sample]
+#00061     0.082ms 输入 按下 KeyS [script-sample]
+#00062     0.082ms 交件 交件时刻 M017 -> 步行·下（来源键: KeyS，状态=解除）
+#00063     0.083ms 输入 抬起 KeyS [script-sample]
+#00064     0.084ms 停动 下移动停止
+#00065     0.085ms 输入 按下 ShiftLeft [script-sample]
+#00066     0.085ms 状态 状态 解除 -> 锁定（aux-lock-press）
+#00067     0.086ms 交件 交件时刻 M018 -> 辅助键锁定：此后普通按键均为组合（来源键: Shift，状态=锁定）
+#00068     0.087ms 输入 抬起 ShiftLeft [script-sample]
+#00069     0.087ms 输入 按下 KeyA [script-sample]
+#00070     0.088ms 交件 交件时刻 M019 -> 组合冲刺（Shift+移动）·左 【组合】（来源键: Shift+KeyA，状态=锁定）
+#00071     0.089ms 输入 抬起 KeyA [script-sample]
+#00072     0.090ms 停动 左移动停止
+#00073     0.091ms 输入 按下 KeyD [script-sample]
+#00074     0.092ms 交件 交件时刻 M020 -> 组合冲刺（Shift+移动）·右 【组合】（来源键: Shift+KeyD，状态=锁定）
+#00075     0.092ms 输入 抬起 KeyD [script-sample]
+#00076     0.093ms 停动 右移动停止
+#00077     0.094ms 输入 按下 KeyW [script-sample]
+#00078     0.095ms 交件 交件时刻 M021 -> 组合冲刺（Shift+移动）·上 【组合】（来源键: Shift+KeyW，状态=锁定）
+#00079     0.096ms 输入 抬起 KeyW [script-sample]
+#00080     0.096ms 停动 上移动停止
+#00081     0.097ms 输入 按下 KeyW [script-sample]
+#00082     0.098ms 交件 交件时刻 M022 -> 组合冲刺（Shift+移动）·上 【组合】（来源键: Shift+KeyW，状态=锁定）
+#00083     0.099ms 输入 抬起 KeyW [script-sample]
+#00084     0.100ms 停动 上移动停止
+#00085     0.100ms 输入 按下 KeyD [script-sample]
+#00086     0.101ms 交件 交件时刻 M023 -> 组合冲刺（Shift+移动）·右 【组合】（来源键: Shift+KeyD，状态=锁定）
+#00087     0.102ms 输入 抬起 KeyD [script-sample]
+#00088     0.103ms 停动 右移动停止
+#00089     0.104ms 输入 按下 ShiftLeft [script-sample]
+#00090     0.104ms 状态 状态 锁定 -> 解除（aux-unlock-press）
+#00091     0.105ms 交件 交件时刻 M024 -> 辅助键解除：恢复普通按键（来源键: Shift，状态=解除）
+#00092     0.106ms 输入 抬起 ShiftLeft [script-sample]
+#00093     0.106ms 输入 按下 KeyD [script-sample]
+#00094     0.107ms 交件 交件时刻 M025 -> 步行·右（来源键: KeyD，状态=解除）
+#00095     0.108ms 输入 抬起 KeyD [script-sample]
+#00096     0.109ms 停动 右移动停止
+#00097     0.110ms 输入 按下 KeyS [script-sample]
+#00098     0.110ms 交件 交件时刻 M026 -> 步行·下（来源键: KeyS，状态=解除）
+#00099     0.111ms 输入 抬起 KeyS [script-sample]
+#00100     0.112ms 停动 下移动停止
+#00101     0.113ms 输入 按下 KeyJ [script-sample]
+#00102     0.114ms 交件 交件时刻 M027 -> 普攻（来源键: KeyJ，状态=解除）
+#00103     0.115ms 输入 抬起 KeyJ [script-sample]
+#00104     0.116ms 输入 按下 KeyD [script-sample]
+#00105     0.117ms 交件 交件时刻 M028 -> 步行·右（来源键: KeyD，状态=解除）
+#00106     0.117ms 输入 抬起 KeyD [script-sample]
+#00107     0.118ms 停动 右移动停止
+#00108     0.119ms 输入 按下 KeyD [script-sample]
+#00109     0.120ms 交件 交件时刻 M029 -> 步行·右（来源键: KeyD，状态=解除）
+#00110     0.121ms 输入 抬起 KeyD [script-sample]
+#00111     0.121ms 停动 右移动停止
+#00112     0.122ms 输入 按下 ShiftLeft [script-sample]
+#00113     0.123ms 状态 状态 解除 -> 锁定（aux-lock-press）
+#00114     0.123ms 交件 交件时刻 M030 -> 辅助键锁定：此后普通按键均为组合（来源键: Shift，状态=锁定）
+#00115     0.124ms 输入 抬起 ShiftLeft [script-sample]
+#00116     0.125ms 输入 按下 KeyA [script-sample]
+#00117     0.126ms 交件 交件时刻 M031 -> 组合冲刺（Shift+移动）·左 【组合】（来源键: Shift+KeyA，状态=锁定）
+#00118     0.127ms 输入 抬起 KeyA [script-sample]
+#00119     0.127ms 停动 左移动停止
+#00120     0.128ms 输入 按下 KeyW [script-sample]
+#00121     0.129ms 交件 交件时刻 M032 -> 组合冲刺（Shift+移动）·上 【组合】（来源键: Shift+KeyW，状态=锁定）
+#00122     0.130ms 输入 抬起 KeyW [script-sample]
+#00123     0.130ms 停动 上移动停止
+#00124     0.131ms 输入 按下 KeyS [script-sample]
+#00125     0.132ms 交件 交件时刻 M033 -> 组合冲刺（Shift+移动）·下 【组合】（来源键: Shift+KeyS，状态=锁定）
+#00126     0.133ms 输入 抬起 KeyS [script-sample]
+#00127     0.134ms 停动 下移动停止
+#00128     0.134ms 输入 按下 KeyA [script-sample]
+#00129     0.135ms 交件 交件时刻 M034 -> 组合冲刺（Shift+移动）·左 【组合】（来源键: Shift+KeyA，状态=锁定）
+#00130     0.136ms 输入 抬起 KeyA [script-sample]
+#00131     0.137ms 停动 左移动停止
+#00132     0.138ms 输入 按下 KeyD [script-sample]
+#00133     0.139ms 交件 交件时刻 M035 -> 组合冲刺（Shift+移动）·右 【组合】（来源键: Shift+KeyD，状态=锁定）
+#00134     0.139ms 输入 抬起 KeyD [script-sample]
+#00135     0.140ms 停动 右移动停止
+#00136     0.141ms 输入 按下 ShiftLeft [script-sample]
+#00137     0.141ms 状态 状态 锁定 -> 解除（aux-unlock-press）
+#00138     0.142ms 交件 交件时刻 M036 -> 辅助键解除：恢复普通按键（来源键: Shift，状态=解除）
+#00139     0.143ms 输入 抬起 ShiftLeft [script-sample]
+#00140     0.143ms 输入 按下 KeyD [script-sample]
+#00141     0.144ms 交件 交件时刻 M037 -> 步行·右（来源键: KeyD，状态=解除）
+#00142     0.145ms 输入 抬起 KeyD [script-sample]
+#00143     0.146ms 停动 右移动停止
+#00144     0.147ms 输入 按下 KeyA [script-sample]
+#00145     0.148ms 交件 交件时刻 M038 -> 步行·左（来源键: KeyA，状态=解除）
+#00146     0.148ms 输入 抬起 KeyA [script-sample]
+#00147     0.149ms 停动 左移动停止
+#00148     0.150ms 输入 按下 KeyK [script-sample]
+#00149     0.151ms 交件 交件时刻 M039 -> 技能（来源键: KeyK，状态=解除）
+#00150     0.152ms 输入 抬起 KeyK [script-sample]
+#00151     0.153ms 输入 按下 KeyS [script-sample]
+#00152     0.154ms 交件 交件时刻 M040 -> 步行·下（来源键: KeyS，状态=解除）
+#00153     0.155ms 输入 抬起 KeyS [script-sample]
+#00154     0.155ms 停动 下移动停止
+#00155     0.156ms 输入 按下 KeyK [script-sample]
+#00156     0.157ms 交件 交件时刻 M041 -> 技能（来源键: KeyK，状态=解除）
+#00157     0.158ms 输入 抬起 KeyK [script-sample]
+#00158     0.159ms 输入 按下 ShiftLeft [script-sample]
+#00159     0.160ms 状态 状态 解除 -> 锁定（aux-lock-press）
+#00160     0.160ms 交件 交件时刻 M042 -> 辅助键锁定：此后普通按键均为组合（来源键: Shift，状态=锁定）
+#00161     0.161ms 输入 抬起 ShiftLeft [script-sample]
+#00162     0.162ms 输入 按下 KeyJ [script-sample]
+#00163     0.171ms 交件 交件时刻 M043 -> 组合重击（Shift+J） 【组合】（来源键: Shift+KeyJ，状态=锁定）
+#00164     0.172ms 输入 抬起 KeyJ [script-sample]
+#00165     0.173ms 输入 按下 KeyS [script-sample]
+#00166     0.174ms 交件 交件时刻 M044 -> 组合冲刺（Shift+移动）·下 【组合】（来源键: Shift+KeyS，状态=锁定）
+#00167     0.175ms 输入 抬起 KeyS [script-sample]
+#00168     0.175ms 停动 下移动停止
+#00169     0.176ms 输入 按下 KeyJ [script-sample]
+#00170     0.177ms 交件 交件时刻 M045 -> 组合重击（Shift+J） 【组合】（来源键: Shift+KeyJ，状态=锁定）
+#00171     0.179ms 输入 抬起 KeyJ [script-sample]
+#00172     0.179ms 输入 按下 KeyD [script-sample]
+#00173     0.180ms 交件 交件时刻 M046 -> 组合冲刺（Shift+移动）·右 【组合】（来源键: Shift+KeyD，状态=锁定）
+#00174     0.181ms 输入 抬起 KeyD [script-sample]
+#00175     0.182ms 停动 右移动停止
+#00176     0.183ms 输入 按下 KeyA [script-sample]
+#00177     0.184ms 交件 交件时刻 M047 -> 组合冲刺（Shift+移动）·左 【组合】（来源键: Shift+KeyA，状态=锁定）
+#00178     0.184ms 输入 抬起 KeyA [script-sample]
+#00179     0.185ms 停动 左移动停止
+#00180     0.186ms 输入 按下 ShiftLeft [script-sample]
+#00181     0.187ms 状态 状态 锁定 -> 解除（aux-unlock-press）
+#00182     0.188ms 交件 交件时刻 M048 -> 辅助键解除：恢复普通按键（来源键: Shift，状态=解除）
+#00183     0.188ms 输入 抬起 ShiftLeft [script-sample]
+#00184     0.189ms 输入 按下 KeyK [script-sample]
+#00185     0.190ms 交件 交件时刻 M049 -> 技能（来源键: KeyK，状态=解除）
+#00186     0.191ms 输入 抬起 KeyK [script-sample]
+#00187     0.192ms 输入 按下 KeyA [script-sample]
+#00188     0.193ms 交件 交件时刻 M050 -> 步行·左（来源键: KeyA，状态=解除）
+#00189     0.193ms 输入 抬起 KeyA [script-sample]
+#00190     0.194ms 停动 左移动停止
+#00191     0.195ms 输入 按下 KeyW [script-sample]
+#00192     0.196ms 交件 交件时刻 M051 -> 步行·上（来源键: KeyW，状态=解除）
+#00193     0.197ms 输入 抬起 KeyW [script-sample]
+#00194     0.197ms 停动 上移动停止
+#00195     0.198ms 输入 按下 KeyK [script-sample]
+#00196     0.199ms 交件 交件时刻 M052 -> 技能（来源键: KeyK，状态=解除）
+#00197     0.200ms 输入 抬起 KeyK [script-sample]
+#00198     0.201ms 输入 按下 KeyW [script-sample]
+#00199     0.202ms 交件 交件时刻 M053 -> 步行·上（来源键: KeyW，状态=解除）
+#00200     0.203ms 输入 抬起 KeyW [script-sample]
+#00201     0.203ms 停动 上移动停止
+#00202     0.204ms 输入 按下 ShiftLeft [script-sample]
+#00203     0.205ms 状态 状态 解除 -> 锁定（aux-lock-press）
+#00204     0.205ms 交件 交件时刻 M054 -> 辅助键锁定：此后普通按键均为组合（来源键: Shift，状态=锁定）
+#00205     0.206ms 输入 抬起 ShiftLeft [script-sample]
+#00206     0.207ms 输入 按下 KeyK [script-sample]
+#00207     0.208ms 交件 交件时刻 M055 -> 组合技能（Shift+K） 【组合】（来源键: Shift+KeyK，状态=锁定）
+#00208     0.209ms 输入 抬起 KeyK [script-sample]
+#00209     0.210ms 输入 按下 KeyW [script-sample]
+#00210     0.211ms 交件 交件时刻 M056 -> 组合冲刺（Shift+移动）·上 【组合】（来源键: Shift+KeyW，状态=锁定）
+#00211     0.212ms 输入 抬起 KeyW [script-sample]
+#00212     0.212ms 停动 上移动停止
+#00213     0.213ms 输入 按下 KeyS [script-sample]
+#00214     0.214ms 交件 交件时刻 M057 -> 组合冲刺（Shift+移动）·下 【组合】（来源键: Shift+KeyS，状态=锁定）
+#00215     0.215ms 输入 抬起 KeyS [script-sample]
+#00216     0.216ms 停动 下移动停止
+#00217     0.216ms 输入 按下 KeyK [script-sample]
+#00218     0.217ms 交件 交件时刻 M058 -> 组合技能（Shift+K） 【组合】（来源键: Shift+KeyK，状态=锁定）
+#00219     0.219ms 输入 抬起 KeyK [script-sample]
+#00220     0.219ms 输入 按下 KeyW [script-sample]
+#00221     0.220ms 交件 交件时刻 M059 -> 组合冲刺（Shift+移动）·上 【组合】（来源键: Shift+KeyW，状态=锁定）
+#00222     0.221ms 输入 抬起 KeyW [script-sample]
+#00223     0.222ms 停动 上移动停止
+#00224     0.222ms 输入 按下 ShiftLeft [script-sample]
+#00225     0.223ms 状态 状态 锁定 -> 解除（aux-unlock-press）
+#00226     0.224ms 交件 交件时刻 M060 -> 辅助键解除：恢复普通按键（来源键: Shift，状态=解除）
+#00227     0.224ms 输入 抬起 ShiftLeft [script-sample]
+#00228     0.225ms 输入 按下 KeyK [script-sample]
+#00229     0.226ms 交件 交件时刻 M061 -> 技能（来源键: KeyK，状态=解除）
+#00230     0.227ms 输入 抬起 KeyK [script-sample]
+#00231     0.228ms 输入 按下 KeyW [script-sample]
+#00232     0.229ms 交件 交件时刻 M062 -> 步行·上（来源键: KeyW，状态=解除）
+#00233     0.230ms 输入 抬起 KeyW [script-sample]
+#00234     0.231ms 停动 上移动停止
+#00235     0.231ms 输入 按下 KeyJ [script-sample]
+#00236     0.232ms 交件 交件时刻 M063 -> 普攻（来源键: KeyJ，状态=解除）
+#00237     0.233ms 输入 抬起 KeyJ [script-sample]
+#00238     0.234ms 输入 按下 KeyA [script-sample]
+#00239     0.235ms 交件 交件时刻 M064 -> 步行·左（来源键: KeyA，状态=解除）
+#00240     0.236ms 输入 抬起 KeyA [script-sample]
+#00241     0.237ms 停动 左移动停止
+#00242     0.237ms 输入 按下 KeyS [script-sample]
+#00243     0.238ms 交件 交件时刻 M065 -> 步行·下（来源键: KeyS，状态=解除）
+#00244     0.239ms 输入 抬起 KeyS [script-sample]
+#00245     0.240ms 停动 下移动停止
+#00246     0.241ms 输入 按下 ShiftLeft [script-sample]
+#00247     0.241ms 状态 状态 解除 -> 锁定（aux-lock-press）
+#00248     0.242ms 交件 交件时刻 M066 -> 辅助键锁定：此后普通按键均为组合（来源键: Shift，状态=锁定）
+#00249     0.243ms 输入 抬起 ShiftLeft [script-sample]
+#00250     0.243ms 输入 按下 KeyD [script-sample]
+#00251     0.244ms 交件 交件时刻 M067 -> 组合冲刺（Shift+移动）·右 【组合】（来源键: Shift+KeyD，状态=锁定）
+#00252     0.245ms 输入 抬起 KeyD [script-sample]
+#00253     0.246ms 停动 右移动停止
+#00254     0.247ms 输入 按下 KeyJ [script-sample]
+#00255     0.247ms 交件 交件时刻 M068 -> 组合重击（Shift+J） 【组合】（来源键: Shift+KeyJ，状态=锁定）
+#00256     0.249ms 输入 抬起 KeyJ [script-sample]
+#00257     0.250ms 输入 按下 KeyD [script-sample]
+#00258     0.250ms 交件 交件时刻 M069 -> 组合冲刺（Shift+移动）·右 【组合】（来源键: Shift+KeyD，状态=锁定）
+#00259     0.251ms 输入 抬起 KeyD [script-sample]
+#00260     0.252ms 停动 右移动停止
+#00261     0.253ms 输入 按下 KeyA [script-sample]
+#00262     0.254ms 交件 交件时刻 M070 -> 组合冲刺（Shift+移动）·左 【组合】（来源键: Shift+KeyA，状态=锁定）
+#00263     0.254ms 输入 抬起 KeyA [script-sample]
+#00264     0.255ms 停动 左移动停止
+#00265     0.256ms 输入 按下 KeyW [script-sample]
+#00266     0.257ms 交件 交件时刻 M071 -> 组合冲刺（Shift+移动）·上 【组合】（来源键: Shift+KeyW，状态=锁定）
+#00267     0.258ms 输入 抬起 KeyW [script-sample]
+#00268     0.258ms 停动 上移动停止
+#00269     0.259ms 输入 按下 ShiftLeft [script-sample]
+#00270     0.260ms 状态 状态 锁定 -> 解除（aux-unlock-press）
+#00271     0.260ms 交件 交件时刻 M072 -> 辅助键解除：恢复普通按键（来源键: Shift，状态=解除）
+#00272     0.261ms 输入 抬起 ShiftLeft [script-sample]
+#00273     0.262ms 输入 按下 KeyD [script-sample]
+#00274     0.263ms 交件 交件时刻 M073 -> 步行·右（来源键: KeyD，状态=解除）
+#00275     0.263ms 输入 抬起 KeyD [script-sample]
+#00276     0.264ms 停动 右移动停止
+#00277     0.265ms 输入 按下 KeyD [script-sample]
+#00278     0.266ms 交件 交件时刻 M074 -> 步行·右（来源键: KeyD，状态=解除）
+#00279     0.267ms 输入 抬起 KeyD [script-sample]
+#00280     0.267ms 停动 右移动停止
+#00281     0.268ms 输入 按下 KeyA [script-sample]
+#00282     0.269ms 交件 交件时刻 M075 -> 步行·左（来源键: KeyA，状态=解除）
+#00283     0.270ms 输入 抬起 KeyA [script-sample]
+#00284     0.271ms 停动 左移动停止
+#00285     0.271ms 输入 按下 KeyW [script-sample]
+#00286     0.272ms 交件 交件时刻 M076 -> 步行·上（来源键: KeyW，状态=解除）
+#00287     0.273ms 输入 抬起 KeyW [script-sample]
+#00288     0.274ms 停动 上移动停止
+#00289     0.275ms 输入 按下 KeyD [script-sample]
+#00290     0.275ms 交件 交件时刻 M077 -> 步行·右（来源键: KeyD，状态=解除）
+#00291     0.276ms 输入 抬起 KeyD [script-sample]
+#00292     0.277ms 停动 右移动停止
+#00293     0.278ms 输入 按下 ShiftLeft [script-sample]
+#00294     0.278ms 状态 状态 解除 -> 锁定（aux-lock-press）
+#00295     0.279ms 交件 交件时刻 M078 -> 辅助键锁定：此后普通按键均为组合（来源键: Shift，状态=锁定）
+#00296     0.280ms 输入 抬起 ShiftLeft [script-sample]
+#00297     0.280ms 输入 按下 KeyW [script-sample]
+#00298     0.281ms 交件 交件时刻 M079 -> 组合冲刺（Shift+移动）·上 【组合】（来源键: Shift+KeyW，状态=锁定）
+#00299     0.282ms 输入 抬起 KeyW [script-sample]
+#00300     0.283ms 停动 上移动停止
+==============================================================================
+采样 #3 结束：HANDOVER_MOMENTS=79  EVENT_LINES=300
+==============================================================================

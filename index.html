@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>按键粘滞 · 操控试验场 —— 锁键状态灯</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%230b1220' stroke='%2329e0ff' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2329e0ff'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= 顶栏：本场收取的交付物——锁键状态灯 ================= -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-kicker">操控试验场 · 交付主题：按键粘滞（Sticky Keys）</div>
+      <h1>按键粘滞操控试验场</h1>
+      <div class="brand-sub">独立输入器 → 三态状态机 → 交件总线 → 角色 / 状态灯 / 逐事件时间轴，全链同一本事件账本</div>
+    </div>
+
+    <div class="lamp-assembly" id="lock-lamp" data-state="released" role="status" aria-live="polite"
+         aria-label="锁键状态灯：解除，灯灭">
+      <div class="lamp-bulb" id="lamp-bulb" title="点击灯可解除锁定">
+        <span class="lamp-halo"></span>
+        <span class="lamp-core"></span>
+      </div>
+      <div class="lamp-meta">
+        <div class="lamp-title">
+          <span class="lamp-name">锁键状态灯</span>
+          <span class="lamp-deliverable">本场收取</span>
+        </div>
+        <div class="lamp-state" id="lamp-state-text">解除 · 灯灭</div>
+        <div class="lamp-action" id="lamp-action-text">普通按键 → 普通动作（步行 / 普攻 / 技能）</div>
+      </div>
+      <div class="state-badge" id="state-badge" data-state="released">
+        <span class="state-dot"></span><span id="state-label">解除</span>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn btn-ghost" id="btn-selftest-top" type="button">运行复验检查</button>
+      <button class="btn btn-ghost" id="btn-reset" type="button">重置全场</button>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- ================= 左列：游戏场 + 时间轴 + 终端 ================= -->
+    <section class="column column-main">
+
+      <section class="card stage-card">
+        <div class="card-head">
+          <h2>游戏场 <span class="card-hint">点击场地获取焦点；键盘 / 屏幕按键均可亲手操作</span></h2>
+          <div class="hud" id="game-hud">
+            <span class="hud-item">坐标 <b id="hud-pos">480, 300</b></span>
+            <span class="hud-item">速度 <b id="hud-vel">0</b></span>
+            <span class="hud-item">状态 <b id="hud-state">静止</b></span>
+            <span class="hud-item hud-action">最近动作 <b id="hud-action">—</b></span>
+          </div>
+        </div>
+
+        <div id="stage" class="stage" tabindex="0" aria-label="游戏场地，使用 WASD 或方向键移动，J 攻击，K 技能，Shift 锁定辅助键">
+          <canvas id="game-canvas" width="960" height="520"></canvas>
+          <div class="stage-overlay-hint" id="stage-hint">
+            点击此处后：<kbd>Shift</kbd> 按一次锁定 / 再按解除 · <kbd>W A S D</kbd> 移动 · <kbd>J</kbd> 普攻 · <kbd>K</kbd> 技能 · <kbd>Esc</kbd> 解除
+          </div>
+          <div class="pad-row" id="pad-row" aria-label="屏幕按键（鼠标 / 触摸可操作）">
+            <button class="pad pad-aux" data-key="ShiftLeft" type="button" aria-label="辅助键 Shift（锁定/解除）">
+              <span class="pad-key">Shift</span><span class="pad-cap">辅助键 · 锁定</span>
+            </button>
+            <span class="pad-spacer"></span>
+            <button class="pad pad-move" data-key="KeyW" type="button" aria-label="上移 W">W</button>
+            <button class="pad pad-move" data-key="KeyA" type="button" aria-label="左移 A">A</button>
+            <button class="pad pad-move" data-key="KeyS" type="button" aria-label="下移 S">S</button>
+            <button class="pad pad-move" data-key="KeyD" type="button" aria-label="右移 D">D</button>
+            <span class="pad-spacer"></span>
+            <button class="pad pad-action" data-key="KeyJ" type="button" aria-label="攻击 J">J<span class="pad-cap">攻击</span></button>
+            <button class="pad pad-action" data-key="KeyK" type="button" aria-label="技能 K">K<span class="pad-cap">技能</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card timeline-card">
+        <div class="card-head">
+          <h2>逐事件占用对齐时间轴 <span class="card-hint">横轴 = 账本序号 #seq，与终端行号一一对应</span></h2>
+          <div class="align-status" id="alignment-status">对齐校验：装载中…</div>
+        </div>
+        <div class="timeline-scroll" id="timeline-scroll">
+          <canvas id="timeline"></canvas>
+        </div>
+        <div class="legend" id="timeline-legend">
+          <span><i class="lg lg-press"></i>真实按下</span>
+          <span><i class="lg lg-release"></i>抬起</span>
+          <span><i class="lg lg-drop"></i>丢失抬键</span>
+          <span><i class="lg lg-sticky"></i>粘滞占用（锁定）</span>
+          <span><i class="lg lg-suspend"></i>临时挂起</span>
+          <span><i class="lg lg-lamp"></i>灯态投影</span>
+          <span><i class="lg lg-handover"></i>交件（普通）</span>
+          <span><i class="lg lg-combo"></i>交件（组合）</span>
+        </div>
+      </section>
+
+      <section class="card terminal-card">
+        <div class="card-head">
+          <h2>终端事件采样流 <span class="card-hint">每条交件时刻带 M 编号；可导出完整账本 JSON</span></h2>
+          <div class="terminal-tools">
+            <button class="btn btn-mini" id="terminal-clear" type="button">清屏</button>
+            <button class="btn btn-mini" id="terminal-export" type="button">导出账本</button>
+          </div>
+        </div>
+        <div class="terminal" id="terminal" role="log" aria-label="按键粘滞逐事件终端流"></div>
+      </section>
+    </section>
+
+    <!-- ================= 右列：聊天框 / 焦点与剧本 / 契约 / 复验 ================= -->
+    <aside class="column column-side">
+
+      <section class="card chat-card">
+        <div class="card-head"><h2>聊天框 <span class="card-hint">聚焦即挂起游戏输入，角色停下</span></h2></div>
+        <div class="chat-log" id="chat-log" aria-live="polite">
+          <div class="chat-msg chat-npc"><b>队友</b>：锁住 Shift 后切到聊天，角色应该立刻停下。</div>
+        </div>
+        <div class="chat-input-row">
+          <input id="chat-input" type="text" maxlength="120" autocomplete="off"
+                 placeholder="输入消息…（聚焦时按键不进游戏）" aria-label="聊天输入框" />
+          <button class="btn btn-primary" id="chat-send" type="button">发送</button>
+        </div>
+        <div class="gate-readout" id="chat-gate-readout">输入通道：<b id="gate-state-text">开启（游戏）</b></div>
+      </section>
+
+      <section class="card scenario-card">
+        <div class="card-head"><h2>亲手操作剧本</h2></div>
+        <div class="btn-grid">
+          <button class="btn btn-scenario" id="btn-scenario-a" type="button">
+            <span class="btn-no">场景 A</span>锁定辅助键 → 切聊天框 → 角色停下
+          </button>
+          <button class="btn btn-scenario" id="btn-scenario-b" type="button">
+            <span class="btn-no">场景 B</span>窗口失焦丢抬键 → 回场无幽灵组合（本场修复）
+          </button>
+          <button class="btn btn-scenario btn-warn" id="btn-legacy" type="button">
+            <span class="btn-no">对照</span>复现旧逻辑失同步缺陷（灯灭仍出组合）
+          </button>
+          <button class="btn btn-scenario" id="btn-sample" type="button">
+            <span class="btn-no">采样</span>运行三次采样之一：本页生成 79 个交件时刻
+          </button>
+          <button class="btn btn-scenario" id="btn-stress" type="button">
+            <span class="btn-no">压测</span>7000 次按键 + 200 次切窗 · 状态反馈 P95
+          </button>
+        </div>
+        <div class="focus-manual">
+          <div class="focus-manual-title">系统窗口焦点（也可直接 Alt-Tab / 点击窗外）</div>
+          <div class="btn-grid btn-grid-2">
+            <button class="btn btn-mini" id="btn-live-blur" type="button">模拟窗口失焦</button>
+            <button class="btn btn-mini" id="btn-live-focus" type="button">模拟回场聚焦</button>
+          </div>
+        </div>
+        <div class="narration" id="narration" aria-live="polite">
+          提示：先点「场景 A」或「场景 B」观看自动演练；也可以直接用真实键盘操作上方场地与聊天框。
+        </div>
+      </section>
+
+      <section class="card contract-card">
+        <div class="card-head"><h2>三态 ↔ 游戏内生效动作（一一相符）</h2></div>
+        <table class="contract-table" id="contract-table">
+          <thead><tr><th>状态</th><th>状态灯</th><th>游戏内生效动作</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section class="card verify-card">
+        <div class="card-head"><h2>独立复验面板</h2>
+          <button class="btn btn-mini" id="btn-selftest" type="button">运行 21 项检查</button>
+        </div>
+        <div class="selftest-summary" id="selftest-summary">尚未运行</div>
+        <ul class="check-list" id="check-list"></ul>
+        <pre class="stress-report" id="stress-report">压测未运行。点击「压测」或在终端执行 node tools/verify.cjs。</pre>
+        <div class="legacy-readout" id="legacy-readout" hidden></div>
+      </section>
+
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <span>按键粘滞操控试验场 · 零依赖静态交付（index.html + styles.css + src/core.js + src/arena.js）</span>
+    <span>Node 复验：<code>npm run verify</code>（三次终端采样 samples/ · 复验证书 samples/verification-report.json）</span>
+  </footer>
+</div>
+
+<script src="src/core.js"></script>
+<script src="src/arena.js"></script>
+</body>
+</html>

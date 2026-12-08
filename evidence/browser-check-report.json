@@ -1,0 +1,141 @@
+{
+  "generatedAt": "2026-12-08T12:55:04.142Z",
+  "url": "http://127.0.0.1:8137/",
+  "total": 26,
+  "passed": 26,
+  "allPass": true,
+  "results": [
+    {
+      "name": "T0a 锁键状态灯存在且初始为解除",
+      "pass": true,
+      "detail": "{\"lampState\":\"released\",\"lampText\":\"灯灭 · 解除\",\"contractRows\":3,\"hasApi\":true}"
+    },
+    {
+      "name": "T0b 三态契约表渲染 3 行",
+      "pass": true,
+      "detail": "rows=3"
+    },
+    {
+      "name": "T0c window.Arena 复验 API 暴露",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "T0d 页面打开即运行 21 项检查且全过",
+      "pass": true,
+      "detail": "21/21 项检查通过 · 独立复验全绿"
+    },
+    {
+      "name": "T1a 真实 Shift 按下后三态=锁定且灯 DOM 同步",
+      "pass": true,
+      "detail": "{\"state\":\"locked\",\"lampDom\":\"locked\",\"badge\":\"锁定\"}"
+    },
+    {
+      "name": "T1b 锁定下真实 J 交付组合重击",
+      "pass": true,
+      "detail": "{\"action\":\"heavy\",\"combo\":true,\"label\":\"组合重击（Shift+J）\",\"hud\":\"组合重击（Shift+J）\"}"
+    },
+    {
+      "name": "T1c 再次真实 Shift 回到解除",
+      "pass": true,
+      "detail": "released"
+    },
+    {
+      "name": "T2a 锁定下按住 W 角色发生位移",
+      "pass": true,
+      "detail": "dist=215"
+    },
+    {
+      "name": "T2b 聊天框聚焦 -> 临时挂起、灯琥珀、输入框持焦",
+      "pass": true,
+      "detail": "{\"state\":\"suspended\",\"lamp\":\"suspended\",\"snap\":{\"x\":480,\"y\":72,\"vx\":0,\"vy\":0,\"dirs\":[],\"stopped\":true,\"moveDistance\":231,\"lastAction\":{\"seq\":7,\"ts\":887.8000000715256,\"command\":\"action\",\"action\":\"heavy\",\"key\":\"KeyJ\",\"combo\":true,\"label\":\"组合重击（Shift+J）\",\"sourceKeys\":[\"Shift\",\"KeyJ\"],\"causedBy\":6,\"kind\":\"handover\",\"momentId\":\"M002\",\"state\":\"locked\",\"at\":946.3000000715256}},\"active\":\"chat-input\"}"
+    },
+    {
+      "name": "T2c 挂起瞬间角色速度归零且停止",
+      "pass": true,
+      "detail": "{\"x\":480,\"y\":72,\"vx\":0,\"vy\":0,\"dirs\":[],\"stopped\":true,\"moveDistance\":231,\"lastAction\":{\"seq\":7,\"ts\":887.8000000715256,\"command\":\"action\",\"action\":\"heavy\",\"key\":\"KeyJ\",\"combo\":true,\"label\":\"组合重击（Shift+J）\",\"sourceKeys\":[\"Shift\",\"KeyJ\"],\"causedBy\":6,\"kind\":\"handover\",\"momentId\":\"M002\",\"state\":\"locked\",\"at\":946.3000000715256}}"
+    },
+    {
+      "name": "T2d 聊天期间角色位置冻结",
+      "pass": true,
+      "detail": "before={\"x\":480,\"y\":72,\"d\":231} after={\"x\":480,\"y\":72,\"d\":231}"
+    },
+    {
+      "name": "T2e 聊天文本真实进入输入框且角色仍不动",
+      "pass": true,
+      "detail": "value=\"hello sticky keys\" dist=231"
+    },
+    {
+      "name": "T2f 离开聊天框恢复挂起前的锁定",
+      "pass": true,
+      "detail": "locked"
+    },
+    {
+      "name": "T3a 窗口失焦 -> 临时挂起、W 组合冲刺在链、残留键被对账回收",
+      "pass": true,
+      "detail": "{\"state\":\"suspended\",\"down\":[],\"wCombo\":true,\"recovered\":[\"KeyW\"]}"
+    },
+    {
+      "name": "T3b 回场 -> 解除且灯灭（DOM 态 / 灯投影模式 / 文案三者一致）",
+      "pass": true,
+      "detail": "{\"state\":\"released\",\"lampDom\":\"released\",\"lampMode\":\"off\",\"lampText\":\"灯灭 · 解除\"}"
+    },
+    {
+      "name": "T3c 回场后真实 J 为普攻且回场后零组合",
+      "pass": true,
+      "detail": "{\"last\":{\"action\":\"attack\",\"combo\":false},\"after\":0}"
+    },
+    {
+      "name": "T4a 场景A按钮播放后共享复验全绿",
+      "pass": true,
+      "detail": "{\"allPass\":true,\"summary\":\"21/21 项检查通过 · 独立复验全绿\"}"
+    },
+    {
+      "name": "T4b 场景B按钮播放后 B1–B7 与旧逻辑对照全过",
+      "pass": true,
+      "detail": "{\"allPass\":true,\"bAll\":true,\"legacy\":true}"
+    },
+    {
+      "name": "T5 采样按钮产出恰好 79 个交件时刻并渲染到终端",
+      "pass": true,
+      "detail": "{\"moments\":79,\"terminalHandovers\":79,\"momentIds\":[\"M001\",\"M002\",\"M003\",\"…\"]}"
+    },
+    {
+      "name": "T6a 页内压测 7000 键 / 200 切窗",
+      "pass": true,
+      "detail": "{\"presses\":7000,\"switches\":200}"
+    },
+    {
+      "name": "T6b 页内状态反馈 P95 < 36ms",
+      "pass": true,
+      "detail": "P95=0 P50=0 max=1.3"
+    },
+    {
+      "name": "T6c 已确认未交付=0 且无来源组合=0 且丢键全回收",
+      "pass": true,
+      "detail": "{\"undelivered\":0,\"sourceless\":0,\"recovered\":200}"
+    },
+    {
+      "name": "T7a 时间轴 Canvas 已绘制（宽幅 / 非空）",
+      "pass": true,
+      "detail": "cssW=29106px dataUrl=1194738"
+    },
+    {
+      "name": "T7b 对齐状态显示来源链完整",
+      "pass": true,
+      "detail": "对齐校验：账本 26372 条 · 交件 7000 · 来源链 7000/7000 ✓ 逐事件对齐"
+    },
+    {
+      "name": "T8 旧逻辑对照复现灯灭+幽灵组合并展示结论",
+      "pass": true,
+      "detail": "旧逻辑对照结果失焦回场后灯投影：灭；引擎内部粘滞：仍锁定回场后普通 KeyJ 被交付为：组合动作（幽灵组合）失同步成立：是 —— 题目所述缺陷被成功复现本场交付的三态机在场景 B 中通过失焦对账保证：灯态 === 引擎态，换场后无无按键来源的组合动作。"
+    },
+    {
+      "name": "T9 浏览器控制台 / 页面无未捕获错误",
+      "pass": true,
+      "detail": "{\"consoleErrors\":[],\"pageErrors\":[]}"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": []
+}
